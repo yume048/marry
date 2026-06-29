@@ -1,0 +1,138 @@
+У меня есть к тебе вопрос...  
+  
+\* {  
+box-sizing: border-box;  
+margin: 0;  
+padding: 0;  
+}  
+body {  
+font-family: 'Arial', sans-serif;  
+min-height: 100vh;  
+display: flex;  
+flex-direction: column;  
+align-items: center;  
+justify-content: center;  
+background-color: #ffe6e6;  
+background-image: url('unsplash.com');  
+background-size: cover;  
+background-position: center;  
+overflow: hidden;  
+text-align: center;  
+padding: 20px;  
+}  
+.container {  
+background-color: rgba(255, 255, 255, 0.9);  
+padding: 40px 30px;  
+border-radius: 20px;  
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);  
+max-width: 500px;  
+width: 100%;  
+backdrop-filter: blur(5px);  
+z-index: 10;  
+}  
+h1 {  
+color: #d63384;  
+font-size: 2rem;  
+margin-bottom: 30px;  
+line-height: 1.4;  
+}  
+.gif-container img {  
+max-width: 150px;  
+margin-bottom: 20px;  
+border-radius: 10px;  
+}  
+.buttons {  
+display: flex;  
+justify-content: center;  
+gap: 20px;  
+margin-top: 20px;  
+position: relative;  
+min-height: 60px;  
+}  
+.btn {  
+padding: 15px 35px;  
+font-size: 1.2rem;  
+font-weight: bold;  
+border: none;  
+border-radius: 50px;  
+cursor: pointer;  
+transition: transform 0.1s ease;  
+}  
+#yesBtn {  
+background-color: #28a745;  
+color: white;  
+box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);  
+}  
+#yesBtn:hover {  
+transform: scale(1.1);  
+}  
+#noBtn {  
+background-color: #dc3545;  
+color: white;  
+position: absolute;  
+left: calc(50% + 10px);  
+box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);  
+}  
+.success-screen {  
+display: none;  
+}  
+.success-screen h1 {  
+font-size: 2.5rem;  
+color: #ff007f;  
+}  
+.success-gif {  
+max-width: 100%;  
+border-radius: 15px;  
+margin-top: 20px;  
+}  
+  
+  
+ 
+
+  
+  
+  
+  
+Любимая, ты будешь моей женой? 💍  
+  
+ДА!  
+Нет  
+  
+ 
+
+  
+Урааа! Я самый счастливый! ❤️  
+Я люблю тебя больше всех на свете!  
+  
+ 
+
+  
+const noBtn = document.getElementById('noBtn');  
+const yesBtn = document.getElementById('yesBtn');  
+const mainCard = document.getElementById('mainCard');  
+const successCard = document.getElementById('successCard'); 
+
+function moveButton() {  
+const padding = 20;  
+const maxX = window.innerWidth - noBtn.offsetWidth - padding;  
+const maxY = window.innerHeight - noBtn.offsetHeight - padding; 
+
+const randomX = Math.max(padding, Math.floor(Math.random() \* maxX));  
+const randomY = Math.max(padding, Math.floor(Math.random() \* maxY)); 
+
+noBtn.style.position = 'fixed';  
+noBtn.style.left = randomX + 'px';  
+noBtn.style.top = randomY + 'px';  
+} 
+
+noBtn.addEventListener('mouseenter', moveButton);  
+noBtn.addEventListener('touchstart', (e) => {  
+e.preventDefault();  
+moveButton();  
+}); 
+
+yesBtn.addEventListener('click', () => {  
+mainCard.style.display = 'none';  
+successCard.style.display = 'block';  
+document.body.style.backgroundImage = "url('unsplash.com')";  
+});
